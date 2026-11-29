@@ -51,8 +51,8 @@ Examples of DNF: $$\underbrace{(P\land Q)}_{\text{Term 1}}\lor\underbrace{(R\lan
 
 C or D prescribes what connects the clause/terms, instead of the literal connectives.
 
+## some relations or notions
 
-## Some special cases
 ### empty CNF?
 $\lbrace\lbrace\rbrace\rbrace$: This is called an CNF with an empty clause. 
 
@@ -86,11 +86,76 @@ $$P\land\neg P\equiv\bot$$
 Or $$\forall v:\quad\bar v(\top)=1,\qquad\bar v(\bot)=0$$
 
 
+## logic
 
+### $\vdash$ and $\models$
+
+$\vdash$ is syntactic entailment
+
+$\models$ is semantic entailment
+
+### $v\models F$?
+
+$v$ is a given set of truth assignment.
+
+$v\models F$ means this given set of truth assignment $v$ would satisfy $F$, formally $$\bar v(F)=1$$
+
+However, if we wish to express such a truth assignment exist or always exist (for all), i.e. add *modality*, we would need:
+
+$$\exists v:\quad v\models F$$
+
+Or 
+
+$$\forall v:v\models F$$
+
+Meaning there exists an $v$ or for all $v$ *such that* $v$ satisfy $F$.
+
+We read $:$ to be 'such that'.
+
+
+
+### premise & conclusion
+
+We can also put $\Gamma$ in place of $v$ which would give $$\Gamma\models F$$. Or 
+
+
+$$\underbrace{\Gamma}_{\text{Premises}} \models \underbrace{F}_{\text{Conclusion}}$$ where $\Gamma$ is a *set* of formulas and $F$ is one formula.
+
+$\Gamma$ is a set notation. It can mean one formula or more than one formulas. In this case, we usually call such a set of formulas 'premise', i.e. the function it plays here. 
+
+An example:
+$$\underbrace{P\rightarrow Q}_{\text{Premise 1}}$$
+
+$$\underbrace{P}_{\text{Premise 2}}$$
+
+$$\therefore\underbrace{Q}_{\text{Conclusion}}$$
+
+When premises are put into one set $\Gamma$:
+
+$$\Gamma=\{P\rightarrow Q,\ P\}$$
+
+That is to say: $\Gamma\models Q$.
+
+
+ 
+## WMC
+ 
+
+ Let’s look at 
+ 
+ $$\mathrm{WMC}(F)=\sum_{v\models F}w(v)$$ or $$\mathrm{WMC}(F)=\sum_{v\,:\,\bar v(F)=1}w(v)$$. 
+ 
+ WMC means Weighted Model Count.
+ 
+ Now we know what it means to be $v\models F $ in this formula, don’t we?
+ 
+
+ 
+ 
  
 
 
-## logic
+### (un)satisfiability, tautology
 
 There are a couple of interesting things to know when we talk about discreet methods in AI, not least with those related with 'logic'. 
 
