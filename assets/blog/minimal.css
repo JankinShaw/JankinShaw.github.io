@@ -45,6 +45,36 @@ footer a:hover,footer a:focus-visible{color:var(--bright-yellow);text-decoration
 /* Metadata dates inherit the line size instead of shrinking twice. */
 .meta time{font-size:inherit}
 
+.post-toc{
+  width:fit-content;
+  margin:1rem 0;
+  font-size:.85em;
+}
+.post-toc summary{
+  width:fit-content;
+  padding:.6em .8em;
+  border-inline-start:2px solid var(--sky-blue);
+  border-radius:4px;
+  background:var(--bg);
+  cursor:pointer;
+  font-weight:700;
+}
+.post-toc summary::marker{color:var(--sky-blue)}
+.post-toc summary:focus-visible{outline:2px solid var(--sky-blue)}
+.post-toc nav{
+  box-sizing:border-box;
+  width:min(22rem, calc(100vw - 3rem));
+  max-height:50dvh;
+  overflow:auto;
+  padding:.8em .9em;
+  border:1px solid var(--sky-blue);
+  border-radius:6px;
+  background:var(--code);
+}
+.post-toc ul{margin:0;padding-inline-start:1.2em}
+.post-toc li{margin:.2em 0;overflow-wrap:anywhere}
+.post-toc :where(a){margin:0;color:var(--text)}
+
 /* A manual preference overrides the system theme. */
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#120d0f;--text:#ccc;--heading:#a7ff9c;--link:#bf9aef;--muted:#aaa;--code:#282328;--reading-heading:#dedad7}
