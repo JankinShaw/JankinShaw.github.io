@@ -20,19 +20,38 @@ Clause: a disjunction of literals: $$\underbrace{P\lor\neg Q\lor R}_{\text{Claus
 
 formula: a generic term that means any logical form
 
-Set notation for convention: CNF as set of clauses.
+We can also use braces instead of disjunction or conjunction notations. And we, conventionally would translate it as CNF as (aka, with) set of *clauses* (i.e. disjunctive of atoms; atoms means $P$-ish stuff). We could also translate formulas to be DNF with set of terms but that’s not what we choose to follow here. We have to choose one. And we chose the first convention.
 
-And this means: 
+Some examples of what that means: 
 
-$\lbrace\lbrace P,Q\rbrace\rbrace$, one clause, meaning $P\lor Q$
+$\lbrace\lbrace P,Q\rbrace\rbrace$, one clause, translated from $P\lor Q$
 
-$\lbrace\lbrace P\rbrace,\lbrace Q\rbrace\rbrace$, two clauses, meaning $P\land Q$
+$\lbrace\lbrace P\rbrace,\lbrace Q\rbrace\rbrace$, two clauses, translated from $P\land Q$
 
-$\lbrace\lbrace P,\neg P\rbrace\rbrace$, one clause, meaning $P\lor\neg P$
+$\lbrace\lbrace P,\neg P\rbrace\rbrace$, one clause, translated from $P\lor\neg P$
 
-$\lbrace\lbrace P\rbrace,\lbrace\neg P\rbrace\rbrace$, two clauses, meaning $P\land\neg P$
+$\lbrace\lbrace P\rbrace,\lbrace\neg P\rbrace\rbrace$, two clauses, translated from $P\land\neg P$
+
+
 ## NNF, CNF, DNF
-NF: normal form
+NF: **normal** form
+
+Why we need 'normal'? Because formulas can be formed differently and blazingly.
+
+e.g.
+$$F_1=P_1\rightarrow P_2$$
+
+$$F_2=\neg(P_1\land\neg P_2)$$
+
+$$F_3=\neg P_1\lor P_2$$
+
+Sounds like people who are completely unrelated.
+
+But wait, with a *closer* look, we have:
+
+$$F_1\equiv F_2\equiv F_3$$
+
+Crazy! Right? We would love to standardize them if we wish to do cool things to analyze them or find out more about them.
 
 N, C, D: Negation, Conjunctive, Disjunctive
 
@@ -42,29 +61,64 @@ CNF: Conjunctive Normal Form
 
 DNF: Disjunctive Normal Form
 
-To be CNF or DNF, one formula must first be in NNF.
-First check whether it is NNF, then check, if outside conjunctive inside disjunctive, then in CNF; otherwise in NNF.
+
+How to be a NNF: Formula whose atoms use an optional negation, otherwise prohibited.
+
+How to be a **CNF**: Formula where only its outside level uses C (Conjunction)
+
+e.g. 
+
+
+$$\underbrace{(P_1\lor P_2)}_{\text{Clause 1}}\color{#2563eb}{\land}\underbrace{(\neg P_3\lor P_4)}_{\text{Clause 2}}$$
+
+How to be a **DNF**: Formula where only its outside level uses D (Disjunction)
+
+$$\underbrace{(P_1\land P_2)}_{\text{Term 1}}\color{#2563eb}{\lor}\underbrace{(\neg P_3\land P_4)}_{\text{Term 2}}$$
+
+
+C or D prescribes what connects the clause/terms, instead of the literal connectives.
+
 
 Examples of CNF: $$\underbrace{(P\lor Q)}_{\text{Clause 1}}\land\underbrace{(R\lor S)}_{\text{Clause 2}}$$
 
 Examples of DNF: $$\underbrace{(P\land Q)}_{\text{Term 1}}\lor\underbrace{(R\land S)}_{\text{Term 2}}$$
 
-C or D prescribes what connects the clause/terms, instead of the literal connectives.
+
+Special reminder: To be CNF or DNF, one formula must first be in NNF.
+
+*And that means, we can do this to check whether formulas belong to NNF or furthermore, CNF/DNF: First check whether it is NNF, then check, if outside conjunctive inside disjunctive, then in CNF; otherwise in NNF.*
+
+*But it's also interesting why people just didn't choose arrows  (terminology: implication, known as $\rightarrow$) to simplify them.* Think about $$P_1\rightarrow P_2$$, we can translate that to 
+
+$$\neg P_1\lor P_2$$
+
+because
+
+$$P_1\rightarrow P_2\equiv\neg P_1\lor P_2$$
+
+It seems that we can simply get rid of the fussy arrows without losing expressive power, and conjunction and disjunction together with negation sounds like already a 'complete set' to construct the formula from the ground up.
 
 ## some relations or notions
 
 ### empty CNF?
-$\lbrace\lbrace\rbrace\rbrace$: This is called an CNF with an empty clause. 
 
-One clause which is empty in CNF. Is it satisfiable? This formula looks like $\Big\lbrace\lbrace\rbrace\Big\rbrace$, so $\Big\lbrace \varnothing \Big\rbrace$ The only clause here is $\varnothing$. So this is an empty *clause*. By definition of clause, this is therefore an empty *disjunction*, whose truth value is always 0.
+Case 1: $\lbrace\lbrace\rbrace\rbrace$: This is called an CNF with an empty clause. 
 
-
-By the definition of satisfiability we need $\exists v:\bar v(F)=1$ where $F$ is the formula. We cannot find such a $v$, so this formula is unsatisfiable. So $$\underbrace{\Big\{\underbrace{\varnothing}_{\text{Empty clause}}\Big\}}_{\text{CNF formula}}$$
+This formula has one clause which looks like $\brace$, which is empty, in CNF. Is it satisfiable? This formula looks like $\Big\lbrace\lbrace\rbrace\Big\rbrace$, which is equivalent to $\Big\lbrace \varnothing \Big\rbrace$ . The only clause here is $\varnothing$,aka, an empty *clause*. By definition of clause, this is therefore an empty *disjunction*, whose truth value is always 0.
 
 
-$\lbrace\rbrace$: This is called an empty CNF.
+By the definition of satisfiability we need $\exists v:\bar v(F)=1$ where $F$ is the formula. 
 
-We have one pair of braces here, by definition there are no clauses at all. There exists no clause that could be false and therefore this is a tautology.
+We cannot find such a $v$, so we say this formula is **unsatisfiable**. Note that 'satisfiability' means at least one truth assignment must render this formula true. If every truth assignment would render this formula true, we call that 'validity'.
+
+A more clearer profile of what happened here:  $$\underbrace{\Big\{\underbrace{\varnothing}_{\text{Empty clause}}\Big\}}_{\text{CNF formula}}$$
+
+
+Case 2: $\lbrace\rbrace$. This is called an empty CNF.
+
+We have one pair of braces here, by definition there are no clauses at all, i.e. nothing was in the $\brace$, not even a $\varnothing$. 
+
+There exists no clause that could be false and therefore this is a tautology.
 
 ### $\bigvee\varnothing$ or $\bigwedge\varnothing$ ?
 
@@ -135,7 +189,6 @@ When premises are put into one set $\Gamma$:
 $$\Gamma=\{P\rightarrow Q,\ P\}$$
 
 That is to say: $\Gamma\models Q$.
-
 
  
 ## WMC
