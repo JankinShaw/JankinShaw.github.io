@@ -35,17 +35,17 @@ window.siteLocaleData = {
     "Ich studiere Computerlinguistik im Bachelor an der Eberhard Karls Universität Tübingen. Zuvor habe ich am Beijing Institute of Technology einen Bachelorabschluss in Englisch (Sprache, Linguistik und Literatur) erworben.",
     "Je prépare une licence en linguistique informatique à l’université Eberhard Karls de Tübingen, en Allemagne. Auparavant, j’ai obtenu une licence d’anglais (langue, linguistique et littérature) à l’Institut de technologie de Pékin."
   ],
-  "I'm particularly interested in how language models can predict human reading times and causal expectations.": [
-    "Mich interessiert besonders, wie Sprachmodelle die Lesezeiten und kausalen Erwartungen von Menschen vorhersagen können.",
-    "Je m’intéresse particulièrement à la manière dont les modèles de langue peuvent prédire les temps de lecture et les attentes causales des lecteurs."
+  "I'm particularly interested in how language models can predict human language processing and causal expectations.": [
+    "Mich interessiert besonders, wie Sprachmodelle die menschliche Sprachverarbeitung und kausale Erwartungen vorhersagen können.",
+    "Je m’intéresse particulièrement à la manière dont les modèles de langue peuvent prédire le traitement du langage et les attentes causales chez l’être humain."
   ],
-  "Language models": [
-    "Sprachmodelle",
-    "Modèles de langue"
+  "Cognitive plausibility of language models": [
+    "Kognitive Plausibilität von Sprachmodellen",
+    "Plausibilité cognitive des modèles de langue"
   ],
-  "Surprisal and language processing": [
-    "Surprisal und Sprachverarbeitung",
-    "Surprisal et traitement du langage"
+  "Computational psycholinguistics": [
+    "Computergestützte Psycholinguistik",
+    "Psycholinguistique computationnelle"
   ],
   "Beyond Explicit and Implicit: Critically Thinking Your Way to Feedback on Academic Writing Drafts of PhD Candidates": [
     "Jenseits von explizit und implizit: Durch kritisches Denken zu Feedback auf wissenschaftliche Textentwürfe von Promovierenden",
@@ -116,8 +116,8 @@ window.siteLocaleData = {
     "Créé avec Jekyll · Hébergé sur GitHub Pages"
   ],
   "Language Models": [
-    "Sprachmodelle",
-    "Modèles de langue"
+    "Kognitive Plausibilität von Sprachmodellen",
+    "Plausibilité cognitive des modèles de langue"
   ],
   "Computational Psycholinguistics": [
     "Computerbasierte Psycholinguistik",

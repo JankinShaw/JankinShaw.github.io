@@ -13,7 +13,7 @@ linkedin: "https://www.linkedin.com/in/yingjiexiao/"
 github: "https://github.com/JankinShaw"
 bio:
   - "I am an undergraduate in Computational Linguistics at Eberhard Karls Universität Tübingen in Germany. Before that, I obtained a B.A. in English (Language, Linguistics and Literature) from Beijing Institute of Technology."
-  - "I'm particularly interested in how language models can predict human reading times and causal expectations."
+  - "I'm particularly interested in how language models can predict human language processing and causal expectations."
 interests:
-  - "Language models"
-  - "Surprisal and language processing"
+  - "Cognitive plausibility of language models"
+  - "Computational psycholinguistics"
