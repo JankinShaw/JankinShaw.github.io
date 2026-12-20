@@ -35,13 +35,13 @@ window.siteLocaleData = {
     "Ich studiere Computerlinguistik im Bachelor an der Eberhard Karls Universität Tübingen. Zuvor habe ich am Beijing Institute of Technology einen Bachelorabschluss in Englisch (Sprache, Linguistik und Literatur) erworben.",
     "Je prépare une licence en linguistique informatique à l’université Eberhard Karls de Tübingen, en Allemagne. Auparavant, j’ai obtenu une licence d’anglais (langue, linguistique et littérature) à l’Institut de technologie de Pékin."
   ],
-  "I am particularly interested in how language models can predict human language perception and causal inference.": [
-    "Mich interessiert besonders, wie Sprachmodelle menschliche Sprachwahrnehmung und kausales Schlussfolgern vorhersagen können.",
-    "Je m’intéresse particulièrement à la manière dont les modèles de langue peuvent prédire la perception du langage et l’inférence causale chez l’être humain."
+  "I'm particularly interested in how language models can predict human reading times and causal expectations.": [
+    "Mich interessiert besonders, wie Sprachmodelle die Lesezeiten und kausalen Erwartungen von Menschen vorhersagen können.",
+    "Je m’intéresse particulièrement à la manière dont les modèles de langue peuvent prédire les temps de lecture et les attentes causales des lecteurs."
   ],
-  "Language models and linguistic behavior": [
-    "Sprachmodelle und Sprachverhalten",
-    "Modèles de langue et comportement linguistique"
+  "Language models": [
+    "Sprachmodelle",
+    "Modèles de langue"
   ],
   "Surprisal and language processing": [
     "Surprisal und Sprachverarbeitung",
